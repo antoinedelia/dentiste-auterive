@@ -1,5 +1,7 @@
 terraform {
-  backend "remote" {
+  # HCP Terraform (Terraform Cloud). Replaces the legacy `backend "remote"`;
+  # same organization and workspace, so the state is unchanged.
+  cloud {
     organization = "antoinedelia"
     workspaces {
       name = "dentiste-auterive"
