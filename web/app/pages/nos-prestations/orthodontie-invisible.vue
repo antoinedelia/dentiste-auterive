@@ -160,20 +160,16 @@
             <div class="mt-16">
                 <h2 class="text-3xl font-bold text-slate-800 text-center mb-8">Découvrez le traitement en vidéo</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    <div class="aspect-w-16 aspect-h-9">
-                        <iframe src="https://www.youtube.com/embed/mQisNJrn7nA?rel=0"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                class="rounded-lg shadow-xl"></iframe>
-                    </div>
-                    <div class="aspect-w-16 aspect-h-9">
-                        <iframe src="https://www.youtube.com/embed/g_bTZjf_7Zs?rel=0"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                class="rounded-lg shadow-xl"></iframe>
-                    </div>
+                    <ConsentEmbed
+                      youtube-id="mQisNJrn7nA"
+                      title="Vidéo : l'orthodontie invisible (1/2)"
+                      class="aspect-video"
+                    />
+                    <ConsentEmbed
+                      youtube-id="g_bTZjf_7Zs"
+                      title="Vidéo : l'orthodontie invisible (2/2)"
+                      class="aspect-video"
+                    />
                 </div>
             </div>
         </div>

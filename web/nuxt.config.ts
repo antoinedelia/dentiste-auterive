@@ -19,6 +19,16 @@ export default defineNuxtConfig({
   },
 
 
+  // Icônes embarquées dans le site : aucune requête vers l'API Iconify
+  // (tiers) depuis le navigateur des visiteurs.
+  icon: {
+    provider: 'none',
+    fallbackToApi: false,
+    clientBundle: {
+      scan: true,
+    },
+  },
+
   modules: [
     '@nuxt/eslint',
     '@nuxt/fonts',

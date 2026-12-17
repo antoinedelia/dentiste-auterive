@@ -102,13 +102,11 @@
                 <!-- Vidéo -->
                 <section>
                     <h2 class="text-3xl font-bold text-slate-800 text-center mb-8">Découvrez le Cone Beam en vidéo</h2>
-                    <div class="aspect-w-16 aspect-h-9 max-w-4xl mx-auto">
-                        <iframe src="https://www.youtube.com/embed/gN9FkvsXfOo?rel=0"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                class="rounded-lg shadow-xl"></iframe>
-                    </div>
+                    <ConsentEmbed
+                      youtube-id="gN9FkvsXfOo"
+                      title="Vidéo : l'examen Cone Beam"
+                      class="aspect-video max-w-4xl mx-auto"
+                    />
                 </section>
 
             </div>

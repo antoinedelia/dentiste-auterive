@@ -123,13 +123,11 @@
             <!-- Vidéo -->
             <div class="max-w-4xl mx-auto mt-16">
                 <h2 class="text-3xl font-bold text-slate-800 text-center mb-8">Découvrez les implants en vidéo</h2>
-                <div class="aspect-w-16 aspect-h-9">
-                    <iframe src="https://www.youtube.com/embed/jpQH4HLm6Ko?rel=0"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen
-                            class="rounded-lg shadow-xl"></iframe>
-                </div>
+                <ConsentEmbed
+                  youtube-id="jpQH4HLm6Ko"
+                  title="Vidéo : les implants dentaires"
+                  class="aspect-video"
+                />
             </div>
         </div>
     </div>

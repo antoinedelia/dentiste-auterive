@@ -55,17 +55,12 @@
         </div>
 
         <!-- Colonne de droite: Carte -->
-        <div class="h-full min-h-[400px]">
-           <iframe
-              :src="config.cabinet.googleMapsEmbedUrl"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              class="rounded-lg shadow-lg"
-            ></iframe>
+        <div>
+            <ConsentEmbed
+              :map-embed-url="config.cabinet.googleMapsEmbedUrl"
+              title="Carte Google Maps : accès au cabinet dentaire, 1 rue Michelet à Auterive"
+              class="h-[400px]"
+            />
             <div class="mt-4 text-center">
               <a :href="config.cabinet.googleMapsUrl" target="_blank" class="inline-flex items-center gap-2 text-sky-700 font-semibold hover:underline">
                 <span>Ouvrir dans Google Maps</span>
