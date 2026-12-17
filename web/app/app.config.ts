@@ -131,7 +131,6 @@ export default defineAppConfig({
     { src: 'salle-soin-delia.jpg', alt: "Salle de soin du Docteur Delia", title: "Salle de soin du Docteur Delia" },
     { src: 'cabinet-merieux.jpg', alt: "Salle de soin du Docteur Merieux", title: "Salle de soin du Docteur Merieux" },
     { src: 'salle-sterilisation.jpg', alt: "Salle de stérilisation", title: "Salle de stérilisation" },
-    // { src: 'delia_masque.jpg', alt: "Nous sommes équipés pour vous recevoir !", title: "Nous sommes équipés pour vous recevoir !" },
     { src: 'dr-delia.jpeg', alt: "Nous sommes équipés pour vous recevoir !", title: "Nous sommes équipés pour vous recevoir !" },
   ]
 })

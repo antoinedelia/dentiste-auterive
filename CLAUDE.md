@@ -33,6 +33,8 @@ Run these from `terraform/`: `terraform fmt -check` (CI fails on unformatted fil
 - **Routing:** file-based routing from `web/app/pages/`. A new page normally also needs an entry in `navigation` in `app.config.ts`.
 - **SEO:** `app/app.vue` sets a global `titleTemplate` (`<page title> | <cabinet.title>`), `lang="fr"` and a default meta description. Each page calls `useHead({ title, meta })` to override them.
 - **Styling:** Tailwind v4 through `@tailwindcss/vite`, with `@import "tailwindcss"` and the typography plugin in `app/assets/css/main.css`. There is no `tailwind.config.js`: configure Tailwind in CSS. Don't add `@nuxtjs/tailwindcss`, which is a Tailwind v3 module.
+- **Third-party content:** YouTube videos and Google Maps go through `<ConsentEmbed>` (click-to-load), so nothing is requested from Google before the visitor agrees, per CNIL rules. Never add a raw third-party `<iframe>` or script.
+- **Icons:** bundled at build time (`icon.provider: 'none'`, no Iconify API fallback). When using an icon from a new collection, install its `@iconify-json/<collection>` package, or the icon won't render.
 - **Base URL:** `app.baseURL` comes from the build-time env var `SITE_BASE_URL`, which defaults to `/`. CI sets it to `/dentiste-auterive/` for PR previews on GitHub Pages. Don't hardcode absolute paths like `href="/files/..."`: use `<NuxtLink>`, `<NuxtImg>`, or prefix with `useRuntimeConfig().app.baseURL`. Setting `NUXT_APP_BASE_URL` instead breaks prerendering. To test locally, run `SITE_BASE_URL=/dentiste-auterive/ npm run generate`.
 - **Local builds with npm ≥ 12:** npm blocks install scripts, so `sharp` has no native binary and `generate` fails with IPX 500 errors. Fix it once with `(cd node_modules/sharp && npm run install)`.
 
