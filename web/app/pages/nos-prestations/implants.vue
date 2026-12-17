@@ -38,7 +38,10 @@
                     <div class="md:w-1/3">
                         <NuxtImg src="osteointegration.webp"
                                  class="rounded-lg shadow-md"
-                                 alt="Schéma de l'ostéointégration d'un implant dentaire" />
+                                 alt="Schéma de l'ostéointégration d'un implant dentaire"
+                                 sizes="sm:100vw md:50vw xl:640px"
+                                 format="webp"
+                                 quality="80" />
                     </div>
                 </div>
 

@@ -26,6 +26,10 @@
                 :src="`/team/${doctor.img}`" 
                 :alt="`Portrait de ${doctor.name}`" 
                 class="rounded-lg shadow-xl w-full h-auto object-cover aspect-[4/5]"
+                sizes="sm:100vw md:410px"
+                format="webp"
+                quality="80"
+                :loading="index === 0 ? 'eager' : 'lazy'"
                 placeholder
               />
               <div v-else class="rounded-lg shadow-xl w-full h-full bg-slate-200 flex items-center justify-center aspect-[4/5]">
@@ -61,6 +65,12 @@
               :src="`/team/${assistant.img}`" 
               :alt="`Portrait de ${assistant.name}`" 
               class="rounded-full shadow-lg w-40 h-40 mx-auto object-cover"
+              width="160"
+              height="160"
+              fit="cover"
+              format="webp"
+              quality="80"
+              loading="lazy"
               placeholder
             />
              <div v-else class="rounded-full shadow-lg w-40 h-40 mx-auto bg-slate-200 flex items-center justify-center">

@@ -48,7 +48,10 @@
             <!-- Remplacez le placeholder par le chemin de votre image une fois ajoutée. -->
             <NuxtImg src="questionnaire-medical.jpg"
                      alt="Illustration d'un formulaire médical"
-                     class="rounded-lg shadow-xl w-full h-auto" />
+                     class="rounded-lg shadow-xl w-full h-auto"
+                     sizes="sm:100vw md:50vw xl:640px"
+                     format="webp"
+                     quality="80" />
           </div>
         </div>
       </div>
@@ -104,7 +107,11 @@
           <div class="md:w-1/2">
             <NuxtImg src="plaque.jpg"
                      alt="Plaque du cabinet dentaire Michelet"
-                     class="rounded-lg shadow-xl w-full h-auto" />
+                     class="rounded-lg shadow-xl w-full h-auto"
+                     sizes="sm:100vw md:50vw xl:640px"
+                     format="webp"
+                     quality="80"
+                     loading="lazy" />
           </div>
           <!-- Colonne Texte -->
           <div class="md:w-1/2">
@@ -141,7 +148,11 @@
           <div class="md:w-1/2 md:order-2">
             <NuxtImg src="salle_attente.jpg"
                      alt="Salle d'attente du cabinet dentaire"
-                     class="rounded-lg shadow-xl w-full h-auto" />
+                     class="rounded-lg shadow-xl w-full h-auto"
+                     sizes="sm:100vw md:50vw xl:640px"
+                     format="webp"
+                     quality="80"
+                     loading="lazy" />
           </div>
         </div>
         <!-- Feature: Parking -->
@@ -158,7 +169,11 @@
           <div class="md:w-1/2 md:order-1">
             <NuxtImg src="parking.jpg"
                      alt="Parking et entrée du cabinet dentaire"
-                     class="rounded-lg shadow-xl w-full h-auto" />
+                     class="rounded-lg shadow-xl w-full h-auto"
+                     sizes="sm:100vw md:50vw xl:640px"
+                     format="webp"
+                     quality="80"
+                     loading="lazy" />
           </div>
         </div>
       </div>

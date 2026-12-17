@@ -36,7 +36,9 @@
               src="cabinet.jpg" 
               alt="Présentation du cabinet dentaire" 
               class="rounded-lg shadow-xl w-full h-auto"
-            />
+              sizes="sm:100vw md:50vw xl:640px"
+              format="webp"
+              quality="80" />
           </div>
         </div>
       </div>
@@ -83,7 +85,10 @@
               src="sourire-eclatant.webp" 
               alt="Illustration de soins dentaires" 
               class="rounded-lg shadow-xl w-full h-auto"
-            />
+              sizes="sm:100vw md:50vw xl:640px"
+              format="webp"
+              quality="80"
+              loading="lazy" />
           </div>
           <div class="md:w-7/12">
             <h2 class="text-3xl font-bold text-slate-800 mb-4">Nos traitements</h2>
@@ -118,7 +123,10 @@
               src="carte-vitale.jpeg" 
               alt="Carte vitale" 
               class="rounded-lg shadow-xl w-full h-auto"
-            />
+              sizes="sm:100vw md:50vw xl:640px"
+              format="webp"
+              quality="80"
+              loading="lazy" />
           </div>
         </div>
       </div>

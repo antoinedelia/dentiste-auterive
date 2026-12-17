@@ -13,7 +13,7 @@
         <div class="container mx-auto px-6 py-16">
             <!-- Grille de photos -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div v-for="photo in config.gallery"
+                <div v-for="(photo, index) in config.gallery"
                      :key="photo.src"
                      class="group block">
                     <!-- Conteneur d'image avec un ratio d'aspect forcé -->
@@ -24,7 +24,9 @@
                                  placeholder
                                  width="400"
                                  height="300"
-                                 format="webp" />
+                                 format="webp"
+                                 quality="80"
+                                 :loading="index < 3 ? 'eager' : 'lazy'" />
                     </div>
                     <h3 class="mt-4 text-center font-semibold text-slate-700">{{ photo.title }}</h3>
                 </div>
