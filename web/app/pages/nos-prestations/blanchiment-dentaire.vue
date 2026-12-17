@@ -141,8 +141,17 @@
 </template>
 
 <script setup>
+// Service offered by the practice (structured data)
+useJsonLd('service', {
+  '@type': 'Service',
+  name: 'Blanchiment dentaire',
+  url: `${useRuntimeConfig().public.siteUrl}/nos-prestations/blanchiment-dentaire/`,
+  provider: { '@id': usePracticeId() },
+  areaServed: { '@type': 'City', name: 'Auterive' },
+})
+
 usePageMeta({
-  title: 'Blanchiment Dentaire',
-  description: 'Éclaircissez votre sourire avec nos techniques de blanchiment dentaire professionnelles et sécurisées. Retrouvez des dents plus blanches et un sourire éclatant.',
+  title: 'Blanchiment dentaire à Auterive',
+  description: 'Blanchiment dentaire au cabinet Michelet à Auterive : techniques au fauteuil et à domicile, résultats, durée et précautions. Prenez RDV sur Doctolib.',
 })
 </script>

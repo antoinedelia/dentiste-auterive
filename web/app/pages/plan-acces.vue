@@ -77,7 +77,7 @@
 const config = useAppConfig()
 
 usePageMeta({
-  title: 'Plan d\'accès et Contact',
-  description: `Contactez le cabinet dentaire Michelet à Auterive. Retrouvez notre adresse, nos horaires d'ouverture et le plan pour vous y rendre.`,
+  title: 'Adresse, horaires et accès',
+  description: `Cabinet dentaire Michelet, ${config.cabinet.address.street} à ${config.cabinet.address.city} (${config.cabinet.address.zip}) : plan d'accès, horaires d'ouverture et téléphone, ${config.cabinet.phone}.`,
 })
 </script>

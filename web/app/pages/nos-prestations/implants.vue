@@ -140,8 +140,17 @@
 // Le plugin @tailwindcss/typography est nécessaire pour les classes "prose"
 // et @tailwindcss/aspect-ratio pour la vidéo responsive.
 
+// Service offered by the practice (structured data)
+useJsonLd('service', {
+  '@type': 'Service',
+  name: 'Implants dentaires',
+  url: `${useRuntimeConfig().public.siteUrl}/nos-prestations/implants/`,
+  provider: { '@id': usePracticeId() },
+  areaServed: { '@type': 'City', name: 'Auterive' },
+})
+
 usePageMeta({
-  title: 'Implants Dentaires',
-  description: 'Tout savoir sur les implants dentaires proposés par le cabinet à Auterive : traitement, avantages, durabilité. La solution idéale pour remplacer vos dents.',
+  title: 'Implants dentaires à Auterive',
+  description: 'Implants dentaires à Auterive : remplacer une ou plusieurs dents, déroulement du traitement, ostéointégration et durabilité. Prenez RDV au cabinet Michelet.',
 })
 </script>

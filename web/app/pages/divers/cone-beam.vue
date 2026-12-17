@@ -119,7 +119,7 @@
 
 <script setup>
 usePageMeta({
-  title: 'Cone Beam (CBCT)',
-  description: 'Découvrez le Cone Beam, notre système de radiographie 3D pour un diagnostic de précision, essentiel pour la pose d\'implants et l\'analyse de votre mâchoire.',
+  title: 'Cone Beam : radio dentaire 3D à Auterive',
+  description: "Le Cone Beam (CBCT) du cabinet dentaire à Auterive : une radiographie 3D pour un diagnostic précis, avant la pose d'implants et pour l'analyse de la mâchoire.",
 })
 </script>

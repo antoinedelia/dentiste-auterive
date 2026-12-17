@@ -123,7 +123,7 @@
 
 <script setup>
 usePageMeta({
-  title: 'Charte Qualité',
-  description: 'Découvrez les engagements qualité de notre cabinet dentaire à Auterive : produits certifiés, prothèses françaises, information transparente et soins sans mercure.',
+  title: 'Charte qualité du cabinet dentaire',
+  description: 'Les engagements qualité du cabinet dentaire Michelet à Auterive : produits certifiés, prothèses fabriquées en France, information claire, soins sans mercure.',
 })
 </script>

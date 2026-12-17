@@ -39,7 +39,7 @@
 const config = useAppConfig()
 
 usePageMeta({
-  title: 'Galerie',
-  description: 'Visitez en images notre cabinet dentaire à Auterive : salles de soin, accueil, équipement et équipe.',
+  title: 'Photos du cabinet dentaire à Auterive',
+  description: 'Le cabinet dentaire Michelet à Auterive en photos : accueil, salles de soin, salle de stérilisation et bureaux des docteurs.',
 })
 </script>

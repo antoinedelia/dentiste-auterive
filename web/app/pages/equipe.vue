@@ -88,8 +88,23 @@
 <script setup>
 const config = useAppConfig()
 
+// The dentists, linked to the practice (structured data)
+const { siteUrl } = useRuntimeConfig().public
+useJsonLd('team', {
+  '@graph': config.team.doctors.map(doctor => ({
+    '@type': 'Person',
+    name: doctor.name.replace(/^Dr\. /, ''),
+    honorificPrefix: 'Dr',
+    jobTitle: 'Chirurgien-dentiste',
+    image: `${siteUrl}/team/${doctor.img}`,
+    url: `${siteUrl}/equipe/`,
+    sameAs: [doctor.doctolibUrl],
+    worksFor: { '@id': usePracticeId() },
+  })),
+})
+
 usePageMeta({
-  title: 'L\'équipe',
-  description: 'Faites connaissance avec les docteurs et assistantes dentaires du cabinet Michelet à Auterive. Une équipe dédiée à votre santé bucco-dentaire.',
+  title: "Dentistes à Auterive : l'équipe et RDV",
+  description: 'Les chirurgiens-dentistes et assistantes du cabinet Michelet à Auterive : Drs Christophe Delia, Pierre Mérieux, Nicolas Régis, Pierre Delia. RDV sur Doctolib.',
 })
 </script>
