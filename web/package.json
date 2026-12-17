@@ -11,10 +11,8 @@
   },
   "dependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
-    "@nuxt/scripts": "^1.4.1",
     "@tailwindcss/vite": "^4.3.5",
     "eslint": "^10.17.0",
     "nuxt": "^4.7.1",

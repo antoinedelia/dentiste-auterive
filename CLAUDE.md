@@ -41,7 +41,9 @@ Run these from `terraform/`: `terraform fmt -check` (CI fails on unformatted fil
 ## CI/CD (`.github/workflows/main.yml`)
 
 - A path filter decides which jobs run: changes under `terraform/**` run the Terraform job (plan on PRs, `apply -auto-approve` on a push to `master`).
-- `web/` is built on Node 24 with `npm ci && npm run generate`.
+- `web/` is built on Node 24 with `npm ci`, `npx eslint .` (errors fail the build, warnings don't) and `npm run generate`.
+- Actions are pinned to commit SHAs with a `# vX.Y.Z` comment, and Dependabot (`.github/dependabot.yml`) updates them. Keep new actions pinned the same way, since the AWS deploy job can assume the AWS role.
+- Dependabot sends grouped weekly npm PRs (minor/patch, major and security separately) and monthly Actions/Terraform PRs. Major Terraform provider bumps are ignored because they need manual migration, and Terraform applies on merge.
 - **PRs** deploy the build to GitHub Pages as a preview.
 - **Push to `master`** runs `aws s3 sync --delete` to the bucket (eu-west-1, OIDC role), then invalidates CloudFront.
 - `workflow_dispatch` with `force_deploy` redeploys without any path changes.
