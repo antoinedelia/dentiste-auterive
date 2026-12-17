@@ -3,26 +3,14 @@ resource "aws_s3_bucket" "site" {
   force_destroy = true
 }
 
-# Kept for now so the old origin keeps working while CloudFront switches to
-# the private REST origin. To remove in a follow-up, together with disabling
-# ACLs (aws_s3_bucket_ownership_controls = BucketOwnerEnforced), which AWS
-# only allows once the bucket ACL below is private.
-resource "aws_s3_bucket_website_configuration" "site" {
+# ACLs disabled: access is governed by the bucket policy only (AWS default
+# and recommendation for new buckets).
+resource "aws_s3_bucket_ownership_controls" "site" {
   bucket = aws_s3_bucket.site.id
 
-  index_document {
-    suffix = "index.html"
+  rule {
+    object_ownership = "BucketOwnerEnforced"
   }
-
-  error_document {
-    key = "404.html"
-  }
-}
-
-resource "aws_s3_bucket_acl" "site" {
-  bucket = aws_s3_bucket.site.id
-
-  acl = "private"
 }
 
 # Only this CloudFront distribution can read the files.
@@ -48,8 +36,8 @@ resource "aws_s3_bucket_policy" "site" {
   })
 }
 
-# Applied after the policy above has replaced the public one: AWS rejects
-# blocking public access while a public policy is still attached.
+# Depends on the policy: AWS rejects blocking public access while a public
+# policy is attached (relevant if the policy is ever replaced again).
 resource "aws_s3_bucket_public_access_block" "site" {
   bucket = aws_s3_bucket.site.id
 
@@ -58,5 +46,5 @@ resource "aws_s3_bucket_public_access_block" "site" {
   block_public_policy     = true
   restrict_public_buckets = true
 
-  depends_on = [aws_s3_bucket_policy.site, aws_s3_bucket_acl.site]
+  depends_on = [aws_s3_bucket_policy.site]
 }
