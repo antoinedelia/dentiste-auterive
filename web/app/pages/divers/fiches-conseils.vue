@@ -35,12 +35,10 @@
 <script setup>
 import { ref } from 'vue';
 
-useHead({
-    title: 'Fiches Conseils',
-    meta: [
-        { name: 'description', content: 'Retrouvez toutes nos fiches conseils sur les soins dentaires, l\'hygiène, les pathologies et les prothèses pour une santé bucco-dentaire optimale.' }
-    ]
-});
+usePageMeta({
+  title: 'Fiches Conseils',
+  description: 'Retrouvez toutes nos fiches conseils sur les soins dentaires, l\'hygiène, les pathologies et les prothèses pour une santé bucco-dentaire optimale.',
+})
 
 // --- VOS DONNÉES SONT ICI ---
 const fichesCategories = ref([

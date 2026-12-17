@@ -1,2 +1,4 @@
 User-Agent: *
 Disallow:
+
+Sitemap: https://dr-delia-christophe.chirurgiens-dentistes.fr/sitemap.xml

@@ -38,10 +38,8 @@
 <script setup>
 const config = useAppConfig()
 
-useHead({
-    title: 'Galerie',
-    meta: [
-        { name: 'description', content: 'Visitez en images notre cabinet dentaire à Auterive : salles de soin, accueil, équipement et équipe.' }
-    ]
+usePageMeta({
+  title: 'Galerie',
+  description: 'Visitez en images notre cabinet dentaire à Auterive : salles de soin, accueil, équipement et équipe.',
 })
 </script>

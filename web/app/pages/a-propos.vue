@@ -137,13 +137,9 @@
 
 <script setup>
 // SEO de la page (simplifié)
-useHead({
-  // On ne définit plus que la partie spécifique à la page
+usePageMeta({
   title: 'Le Cabinet',
-  // On surcharge la description par défaut pour qu'elle soit plus pertinente
-  meta: [
-    { name: 'description', content: 'Découvrez notre cabinet dentaire à Auterive, nos équipements modernes et les traitements que nous proposons pour la santé de votre sourire.' }
-  ]
+  description: 'Découvrez notre cabinet dentaire à Auterive, nos équipements modernes et les traitements que nous proposons pour la santé de votre sourire.',
 })
 
 // Données pour la section Équipements

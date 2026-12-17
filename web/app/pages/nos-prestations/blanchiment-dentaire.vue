@@ -141,10 +141,8 @@
 </template>
 
 <script setup>
-useHead({
-    title: 'Blanchiment Dentaire',
-    meta: [
-        { name: 'description', content: 'Éclaircissez votre sourire avec nos techniques de blanchiment dentaire professionnelles et sécurisées. Retrouvez des dents plus blanches et un sourire éclatant.' }
-    ]
+usePageMeta({
+  title: 'Blanchiment Dentaire',
+  description: 'Éclaircissez votre sourire avec nos techniques de blanchiment dentaire professionnelles et sécurisées. Retrouvez des dents plus blanches et un sourire éclatant.',
 })
 </script>

@@ -122,10 +122,8 @@
 </template>
 
 <script setup>
-useHead({
-    title: 'Charte Qualité',
-    meta: [
-        { name: 'description', content: 'Découvrez les engagements qualité de notre cabinet dentaire à Auterive : produits certifiés, prothèses françaises, information transparente et soins sans mercure.' }
-    ]
+usePageMeta({
+  title: 'Charte Qualité',
+  description: 'Découvrez les engagements qualité de notre cabinet dentaire à Auterive : produits certifiés, prothèses françaises, information transparente et soins sans mercure.',
 })
 </script>

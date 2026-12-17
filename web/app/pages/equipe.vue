@@ -42,7 +42,7 @@
               <ul class="mt-4 space-y-2 text-slate-600 list-disc list-inside">
                 <li v-for="desc in doctor.descriptions" :key="desc">{{ desc }}</li>
               </ul>
-              <a v-if="doctor.doctolibUrl" :href="doctor.doctolibUrl" target="_blank" class="inline-block mt-6 bg-sky-600 text-white font-medium py-2 px-5 rounded-lg hover:bg-sky-700 transition-colors">
+              <a v-if="doctor.doctolibUrl" :href="doctor.doctolibUrl" target="_blank" rel="noopener noreferrer" class="inline-block mt-6 bg-sky-600 text-white font-medium py-2 px-5 rounded-lg hover:bg-sky-700 transition-colors">
                 Prendre RDV avec {{ doctor.name }}
               </a>
               <NuxtLink v-else to="/plan-acces" class="inline-block mt-6 bg-orange-600 text-white font-medium py-2 px-5 rounded-lg hover:bg-orange-700 transition-colors">
@@ -88,10 +88,8 @@
 <script setup>
 const config = useAppConfig()
 
-useHead({
+usePageMeta({
   title: 'L\'équipe',
-  meta: [
-    { name: 'description', content: 'Faites connaissance avec les docteurs et assistantes dentaires du cabinet Michelet à Auterive. Une équipe dédiée à votre santé bucco-dentaire.' }
-  ]
+  description: 'Faites connaissance avec les docteurs et assistantes dentaires du cabinet Michelet à Auterive. Une équipe dédiée à votre santé bucco-dentaire.',
 })
 </script>

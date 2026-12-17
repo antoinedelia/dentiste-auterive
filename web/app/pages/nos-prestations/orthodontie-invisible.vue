@@ -180,10 +180,8 @@
 </template>
 
 <script setup>
-useHead({
-    title: 'Orthodontie Invisible Smilers®',
-    meta: [
-        { name: 'description', content: 'Alignez votre sourire en toute discrétion avec les gouttières transparentes Smilers®. Une solution d\'orthodontie moderne, confortable et efficace pour corriger les diastèmes ou les dents mal alignées.' }
-    ]
+usePageMeta({
+  title: 'Orthodontie Invisible Smilers®',
+  description: 'Alignez votre sourire en toute discrétion avec les gouttières transparentes Smilers®. Une solution d\'orthodontie moderne, confortable et efficace pour corriger les diastèmes ou les dents mal alignées.',
 })
 </script>

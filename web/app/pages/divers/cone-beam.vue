@@ -118,10 +118,8 @@
 </template>
 
 <script setup>
-useHead({
-    title: 'Cone Beam (CBCT)',
-    meta: [
-        { name: 'description', content: 'Découvrez le Cone Beam, notre système de radiographie 3D pour un diagnostic de précision, essentiel pour la pose d\'implants et l\'analyse de votre mâchoire.' }
-    ]
+usePageMeta({
+  title: 'Cone Beam (CBCT)',
+  description: 'Découvrez le Cone Beam, notre système de radiographie 3D pour un diagnostic de précision, essentiel pour la pose d\'implants et l\'analyse de votre mâchoire.',
 })
 </script>

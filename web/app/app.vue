@@ -8,8 +8,6 @@
 </template>
 
 <script setup>
-import { useAppConfig } from '#app'
-
 // On récupère notre configuration globale
 const config = useAppConfig()
 
@@ -38,6 +36,31 @@ useHead({
     // Ici on pourrait ajouter des liens globaux, comme pour une icône de site (favicon)
     { rel: 'icon', type: 'image/x-icon', href: `${useRuntimeConfig().app.baseURL}favicon.ico` }
   ]
+})
+
+// Référencement : URL canonique et partage sur les réseaux sociaux.
+// Les URL pointent toujours vers le site de production, même dans les
+// aperçus de PR (GitHub Pages), qui ne doivent pas être indexés.
+const { siteUrl, indexable } = useRuntimeConfig().public
+const route = useRoute()
+// Les pages sont servies avec un "/" final (/equipe/) : l'URL canonique aussi.
+const canonicalUrl = computed(() => `${siteUrl}${route.path.endsWith('/') ? route.path : `${route.path}/`}`)
+
+useHead({
+  link: [{ rel: 'canonical', href: canonicalUrl }],
+})
+
+useSeoMeta({
+  ogType: 'website',
+  ogLocale: 'fr_FR',
+  ogSiteName: config.cabinet.title,
+  ogUrl: canonicalUrl,
+  ogImage: `${siteUrl}/og-image.jpg`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Le cabinet dentaire Michelet à Auterive',
+  twitterCard: 'summary_large_image',
+  robots: indexable ? undefined : 'noindex, nofollow',
 })
 </script>
 
