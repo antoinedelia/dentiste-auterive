@@ -116,6 +116,15 @@ jobs:
           name: build-artifact
           path: web/.output/public
 
+      # Uploaded here rather than in deploy-pages: deploying in the same job
+      # right after the upload intermittently failed with "No artifacts named
+      # github-pages were found" (the artifact list lags behind the upload).
+      - name: Upload artifact for Pages
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: web/.output/public
+
   deploy-pages:
     needs: build
     if: github.event_name == 'pull_request'
@@ -130,19 +139,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: build-artifact
-          path: ./dist
-
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
-      - name: Upload artifact for Pages
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: ./dist
 
       - name: Deploy to GitHub Pages
         id: deployment
