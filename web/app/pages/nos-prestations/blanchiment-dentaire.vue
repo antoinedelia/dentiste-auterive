@@ -23,7 +23,10 @@
                     <div class="md:w-1/2">
                         <NuxtImg src="blanchiment.jpg"
                                  class="rounded-lg shadow-md w-full"
-                                 alt="Sourire après un blanchiment dentaire" />
+                                 alt="Sourire après un blanchiment dentaire"
+                                 sizes="sm:100vw md:50vw xl:640px"
+                                 format="webp"
+                                 quality="80" />
                     </div>
                     <div class="md:w-1/2">
                         <h2>Qu'est-ce que le blanchiment dentaire ?</h2>
@@ -72,7 +75,11 @@
                     <div class="md:w-1/2">
                         <NuxtImg src="blanchiment-avant-apres.jpg"
                                  class="rounded-lg shadow-md w-full"
-                                 alt="Résultat avant après d'un blanchiment dentaire" />
+                                 alt="Résultat avant après d'un blanchiment dentaire"
+                                 sizes="sm:100vw md:50vw xl:640px"
+                                 format="webp"
+                                 quality="80"
+                                 loading="lazy" />
                     </div>
                     <div class="md:w-1/2 space-y-4">
                         <p class="text-slate-600">Les résultats apparaissent généralement après <strong>15

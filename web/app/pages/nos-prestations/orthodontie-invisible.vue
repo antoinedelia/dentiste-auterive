@@ -39,7 +39,10 @@
                     <div class="md:w-1/2">
                         <NuxtImg src="gouttieres.jpg"
                                  class="rounded-lg shadow-md w-full"
-                                 alt="Gouttières d'orthodontie invisible" />
+                                 alt="Gouttières d'orthodontie invisible"
+                                 sizes="sm:100vw md:50vw xl:640px"
+                                 format="webp"
+                                 quality="80" />
                     </div>
                     <div class="md:w-1/2 space-y-6">
                         <div>

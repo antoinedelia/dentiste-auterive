@@ -21,7 +21,10 @@
                         <div class="md:w-1/2">
                             <NuxtImg src="conebeam.png"
                                      class="rounded-lg shadow-md w-full"
-                                     alt="Image 3D issue d'un Cone Beam" />
+                                     alt="Image 3D issue d'un Cone Beam"
+                                     sizes="sm:100vw md:50vw xl:640px"
+                                     format="webp"
+                                     quality="80" />
                         </div>
                         <div class="md:w-1/2">
                             <h2 class="text-3xl font-bold text-slate-800 mb-4">À quoi sert un Cone Beam ?</h2>
