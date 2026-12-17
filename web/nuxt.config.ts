@@ -7,8 +7,9 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   app: {
-    // baseURL: '/dentiste-auterive/'  // Repo name for GitHub Pages
-    baseURL: '/'
+    // '/' in production (AWS). The CI sets SITE_BASE_URL='/dentiste-auterive/'
+    // for PR previews served from GitHub Pages under the repo sub-path.
+    baseURL: process.env.SITE_BASE_URL || '/'
   },
 
   vite: {

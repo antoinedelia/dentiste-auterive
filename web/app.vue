@@ -36,7 +36,7 @@ useHead({
   ],
   link: [
     // Ici on pourrait ajouter des liens globaux, comme pour une icône de site (favicon)
-    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+    { rel: 'icon', type: 'image/x-icon', href: `${useRuntimeConfig().app.baseURL}favicon.ico` }
   ]
 })
 </script>
