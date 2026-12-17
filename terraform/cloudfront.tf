@@ -1,15 +1,15 @@
 resource "aws_cloudfront_distribution" "dist" {
+  # Private bucket read through its REST endpoint, with requests signed by
+  # CloudFront (Origin Access Control). The id is unchanged: the deploy job
+  # finds the distribution to invalidate by this origin id.
   origin {
-    domain_name = aws_s3_bucket.site.website_endpoint
-    origin_id   = aws_s3_bucket.site.id
-    custom_origin_config {
-      http_port              = "80"
-      https_port             = "443"
-      origin_protocol_policy = "http-only"
-      origin_ssl_protocols   = ["TLSv1", "TLSv1.1", "TLSv1.2"]
-    }
+    domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
+    origin_id                = aws_s3_bucket.site.id
+    origin_access_control_id = aws_cloudfront_origin_access_control.site.id
   }
   enabled             = true
+  is_ipv6_enabled     = true
+  http_version        = "http2and3"
   default_root_object = "index.html"
 
   restrictions {
@@ -32,6 +32,12 @@ resource "aws_cloudfront_distribution" "dist" {
 
     viewer_protocol_policy = "redirect-to-https"
     compress               = true
+
+    # /equipe/ -> /equipe/index.html, /equipe -> 301 /equipe/
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.index_rewrite.arn
+    }
   }
 
   viewer_certificate {
@@ -41,8 +47,7 @@ resource "aws_cloudfront_distribution" "dist" {
   }
 
   # Missing pages get a real 404 status (not the homepage with a 200).
-  # The S3 website endpoint answers 403 for missing keys, as the bucket
-  # policy does not grant s3:ListBucket.
+  # S3 answers 403 for missing keys, as CloudFront is not granted s3:ListBucket.
   dynamic "custom_error_response" {
     for_each = ["403", "404"]
     content {
@@ -52,6 +57,22 @@ resource "aws_cloudfront_distribution" "dist" {
       response_page_path    = "/404.html"
     }
   }
+}
+
+resource "aws_cloudfront_origin_access_control" "site" {
+  name                              = "dentiste-auterive"
+  description                       = "CloudFront access to the private site bucket"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
+}
+
+resource "aws_cloudfront_function" "index_rewrite" {
+  name    = "dentiste-auterive-index-rewrite"
+  runtime = "cloudfront-js-2.0"
+  comment = "Serve index.html for directory URLs, add the trailing slash"
+  publish = true
+  code    = file("${path.module}/functions/index-rewrite.js")
 }
 
 data "aws_cloudfront_cache_policy" "caching_optimized" {

@@ -8,7 +8,7 @@ Static marketing website for a dental practice in Auterive, France (Cabinet Dent
 
 The repo has two parts:
 - `web/`: a Nuxt 4 app, pre-rendered to static HTML with `nuxt generate`. Source code is in `web/app/` (Nuxt 4 layout); `public/` and the config files stay in `web/`.
-- `terraform/`: AWS hosting (S3 static website bucket, CloudFront, ACM certificate in us-east-1, Route53), with state in Terraform Cloud (org `antoinedelia`, workspace `dentiste-auterive`)
+- `terraform/`: AWS hosting, with state in Terraform Cloud (org `antoinedelia`, workspace `dentiste-auterive`). Pieces: a private S3 bucket read only by CloudFront through Origin Access Control, CloudFront with a viewer-request function (`terraform/functions/index-rewrite.js`) that serves `/x/` from `/x/index.html` and redirects `/x` to `/x/`, an ACM certificate in us-east-1, and Route53 A/AAAA records. Production is https://dr-delia-christophe.chirurgiens-dentistes.fr.
 
 ## Commands
 
