@@ -2,9 +2,9 @@ name: Build & Deploy
 
 on:
   pull_request:
-    branches: [ "master" ]
+    branches: [ "main" ]
   push:
-    branches: [ "master" ]
+    branches: [ "main" ]
   workflow_dispatch:
     inputs:
       force_deploy:
@@ -14,7 +14,7 @@ on:
         default: false
 
 # One run per branch/PR; a new push to a PR cancels its previous run.
-# Runs on master are never cancelled mid-deploy.
+# Runs on main are never cancelled mid-deploy.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -75,7 +75,7 @@ jobs:
         run: terraform plan
 
       - name: Terraform Apply
-        if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: terraform apply -auto-approve
 
   build:
@@ -154,7 +154,7 @@ jobs:
       always()
       && needs.build.result == 'success'
       && (needs.terraform.result == 'success' || needs.terraform.result == 'skipped')
-      && github.ref == 'refs/heads/master'
+      && github.ref == 'refs/heads/main'
       && (github.event_name == 'push' || github.event.inputs.force_deploy == 'true')
     runs-on: ubuntu-latest
     concurrency:
