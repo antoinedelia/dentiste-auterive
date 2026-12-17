@@ -45,5 +45,7 @@ Thumbs.db
 
 **/.terraform
 **/**.hcl
+# Provider lock file: committed, so every run uses the same verified provider build
+!terraform/.terraform.lock.hcl
 
 *:Zone.Identifier
