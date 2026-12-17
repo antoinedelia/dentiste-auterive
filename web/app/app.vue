@@ -17,8 +17,9 @@ useHead({
   // %s sera automatiquement remplacé par le titre de la page en cours.
   titleTemplate: (pageTitle) => {
     if (pageTitle) {
-      // Si une page a un titre, on l'affiche suivi du nom du cabinet
-      return `${pageTitle} | ${config.cabinet.title}`
+      // A page title is followed by the practice name. Keep it short
+      // (~60 characters) so Google doesn't truncate it.
+      return `${pageTitle} | ${config.cabinet.name}`
     }
     // Sinon (pour la page d'accueil par exemple), on affiche le titre complet
     return config.cabinet.title
@@ -53,7 +54,7 @@ useHead({
 useSeoMeta({
   ogType: 'website',
   ogLocale: 'fr_FR',
-  ogSiteName: config.cabinet.title,
+  ogSiteName: config.cabinet.name,
   ogUrl: canonicalUrl,
   ogImage: `${siteUrl}/og-image.jpg`,
   ogImageWidth: 1200,
@@ -61,6 +62,35 @@ useSeoMeta({
   ogImageAlt: 'Le cabinet dentaire Michelet à Auterive',
   twitterCard: 'summary_large_image',
   robots: indexable ? undefined : 'noindex, nofollow',
+})
+
+// The practice for Google ("Dentist" structured data): address, hours,
+// phone... Must stay identical to the Google Business Profile.
+const { cabinet } = config
+useJsonLd('cabinet', {
+  '@type': 'Dentist',
+  '@id': usePracticeId(),
+  name: cabinet.name,
+  alternateName: cabinet.title,
+  url: `${siteUrl}/`,
+  image: `${siteUrl}/og-image.jpg`,
+  telephone: `+33${cabinet.phone.replace(/\s/g, '').slice(1)}`,
+  email: cabinet.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: cabinet.address.street,
+    postalCode: cabinet.address.zip,
+    addressLocality: cabinet.address.city,
+    addressRegion: 'Occitanie',
+    addressCountry: 'FR',
+  },
+  geo: { '@type': 'GeoCoordinates', ...cabinet.geo },
+  hasMap: cabinet.googleMapsUrl,
+  openingHoursSpecification: openingHoursSchemaOrg(cabinet.openingHours),
+  medicalSpecialty: 'Dentistry',
+  isAcceptingNewPatients: true,
+  areaServed: { '@type': 'City', name: cabinet.address.city },
+  sameAs: [cabinet.googleMapsUrl],
 })
 </script>
 

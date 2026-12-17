@@ -36,8 +36,8 @@
 import { ref } from 'vue';
 
 usePageMeta({
-  title: 'Fiches Conseils',
-  description: 'Retrouvez toutes nos fiches conseils sur les soins dentaires, l\'hygiène, les pathologies et les prothèses pour une santé bucco-dentaire optimale.',
+  title: 'Fiches conseils dentaires',
+  description: "Fiches conseils du cabinet dentaire Michelet à Auterive : hygiène, caries, dents de l'enfant, pathologies, prothèses, honoraires et remboursements.",
 })
 
 // --- VOS DONNÉES SONT ICI ---

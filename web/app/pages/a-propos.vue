@@ -138,8 +138,8 @@
 <script setup>
 // SEO de la page (simplifié)
 usePageMeta({
-  title: 'Le Cabinet',
-  description: 'Découvrez notre cabinet dentaire à Auterive, nos équipements modernes et les traitements que nous proposons pour la santé de votre sourire.',
+  title: 'Le cabinet dentaire à Auterive',
+  description: 'Le cabinet dentaire Michelet à Auterive : radio 3D Cone Beam, empreintes optiques, anesthésie électronique et les traitements que nous proposons.',
 })
 
 // Données pour la section Équipements

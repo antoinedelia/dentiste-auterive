@@ -15,6 +15,9 @@
           <h3 class="font-bold text-white text-lg mb-2">Liens rapides</h3>
           <ul class="space-y-2 text-sm">
             <li><NuxtLink to="/equipe" class="hover:text-white transition-colors">L'équipe</NuxtLink></li>
+            <li v-for="service in services" :key="service.href">
+              <NuxtLink :to="service.href" class="hover:text-white transition-colors">{{ service.name }}</NuxtLink>
+            </li>
             <li><NuxtLink to="/plan-acces" class="hover:text-white transition-colors">Nous contacter</NuxtLink></li>
           </ul>
         </div>
@@ -34,6 +37,10 @@
               <Icon name="heroicons:envelope-20-solid" class="h-5 w-5 mr-2" />
               <a :href="`mailto:${config.cabinet.email}`" class="hover:text-white transition-colors">{{ config.cabinet.email }}</a>
             </li>
+            <li v-for="group in openingHours" :key="group.days" class="flex items-start">
+              <Icon name="heroicons:clock-20-solid" class="h-5 w-5 mr-2 flex-shrink-0" />
+              <span>{{ group.days }} : {{ group.hours }}</span>
+            </li>
           </ul>
         </div>
       </div>
@@ -49,4 +56,7 @@
 
 <script setup>
 const config = useAppConfig()
+// Links to the service pages (internal linking) and opening hours, from app.config.ts
+const services = config.navigation.find(entry => entry.name === 'Nos prestations')?.children || []
+const openingHours = openingHoursSummary(config.cabinet.openingHours)
 </script>

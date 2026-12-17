@@ -3,6 +3,9 @@
 export default defineAppConfig({
   // Informations sur le cabinet
   cabinet: {
+    // Practice name, appended to every page title (except the home page)
+    name: 'Cabinet Dentaire Michelet',
+    // Full title of the home page
     title: 'Dentiste Auterive 31190 Cabinet dentaire des Drs DELIA, MERIEUX et REGIS',
     phone: '05 61 50 89 12',
     email: 'cdm31190@orange.fr',
@@ -11,6 +14,8 @@ export default defineAppConfig({
       zip: '31190',
       city: 'Auterive'
     },
+    // GPS coordinates of the practice (structured data for Google)
+    geo: { latitude: 43.3499786, longitude: 1.4851509 },
     ordreNumber: '31 4 022294',
     openingHours: [
       { day: 'Lundi', morning: '9h-12h', afternoon: '14h-18h30' },

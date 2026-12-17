@@ -180,8 +180,17 @@
 </template>
 
 <script setup>
+// Service offered by the practice (structured data)
+useJsonLd('service', {
+  '@type': 'Service',
+  name: 'Orthodontie invisible par gouttières',
+  url: `${useRuntimeConfig().public.siteUrl}/nos-prestations/orthodontie-invisible/`,
+  provider: { '@id': usePracticeId() },
+  areaServed: { '@type': 'City', name: 'Auterive' },
+})
+
 usePageMeta({
-  title: 'Orthodontie Invisible Smilers®',
-  description: 'Alignez votre sourire en toute discrétion avec les gouttières transparentes Smilers®. Une solution d\'orthodontie moderne, confortable et efficace pour corriger les diastèmes ou les dents mal alignées.',
+  title: 'Orthodontie invisible à Auterive',
+  description: 'Orthodontie invisible à Auterive avec les gouttières transparentes Smilers® : dents mal alignées, diastèmes, déroulement du traitement. RDV au cabinet Michelet.',
 })
 </script>

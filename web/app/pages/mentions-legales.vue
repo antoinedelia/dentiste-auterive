@@ -71,7 +71,7 @@
 const config = useAppConfig()
 
 usePageMeta({
-  title: 'Mentions Légales',
-  description: 'Consultez les mentions légales du site du cabinet dentaire Michelet à Auterive.',
+  title: 'Mentions légales',
+  description: 'Mentions légales du site du cabinet dentaire Michelet à Auterive : éditeur, hébergeur, propriété intellectuelle et confidentialité.',
 })
 </script>

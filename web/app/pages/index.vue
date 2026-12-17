@@ -8,6 +8,7 @@
       <div class="container mx-auto px-6 text-center z-10 relative">
         <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
           Cabinet Dentaire Michelet
+          <span class="block text-2xl md:text-3xl font-semibold text-sky-100 mt-2">Dentistes à Auterive (31190)</span>
         </h1>
         <p class="text-lg md:text-2xl text-sky-100 max-w-3xl mx-auto">
           Votre sourire, notre expertise. Les docteurs DELIA, MERIEUX, REGIS et leur équipe vous accueillent à Auterive
@@ -186,7 +187,6 @@
 const baseURL = useRuntimeConfig().app.baseURL
 
 usePageMeta({
-  title: 'Accueil',
-  description: 'Bienvenue au cabinet dentaire Michelet à Auterive. Prenez rendez-vous avec les docteurs DELIA, MERIEUX et REGIS pour des soins dentaires de qualité, implants, et orthodontie.',
+  description: 'Cabinet dentaire Michelet à Auterive (31190) : les Drs Delia, Mérieux et Régis vous reçoivent pour soins, implants et orthodontie. RDV sur Doctolib.',
 })
 </script>
