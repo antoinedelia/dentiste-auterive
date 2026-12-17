@@ -189,7 +189,12 @@ jobs:
             --cache-control "public, max-age=31536000, immutable"
           # Images, PDF, favicon... : names are stable, so keep them a day.
           aws s3 sync ./dist "$BUCKET" --exclude "_nuxt/*" --exclude "*.html" --exclude "*.json" \
+            --exclude "_ipx/*f_webp*" \
             --cache-control "public, max-age=86400"
+          # Images converted to WebP keep their original extension (.jpg, .png),
+          # so the type cannot be guessed from the file name.
+          aws s3 sync ./dist "$BUCKET" --exclude "*" --include "_ipx/*f_webp*" \
+            --content-type "image/webp" --cache-control "public, max-age=86400"
           # HTML and Nuxt payloads: browsers revalidate on every visit;
           # CloudFront keeps them a day (the cache is invalidated on each deploy).
           aws s3 sync ./dist "$BUCKET" --exclude "*" --include "*.html" --include "*.json" \
