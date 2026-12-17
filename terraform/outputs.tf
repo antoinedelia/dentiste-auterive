@@ -4,8 +4,8 @@ output "website_bucket_name" {
 }
 
 output "bucket_endpoint" {
-  description = "Bucket endpoint"
-  value       = aws_s3_bucket.site.website_endpoint
+  description = "Bucket REST endpoint used as the CloudFront origin"
+  value       = aws_s3_bucket.site.bucket_regional_domain_name
 }
 
 output "cloudfront_endpoint" {
