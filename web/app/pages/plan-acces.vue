@@ -62,7 +62,7 @@
               class="h-[400px]"
             />
             <div class="mt-4 text-center">
-              <a :href="config.cabinet.googleMapsUrl" target="_blank" class="inline-flex items-center gap-2 text-sky-700 font-semibold hover:underline">
+              <a :href="config.cabinet.googleMapsUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sky-700 font-semibold hover:underline">
                 <span>Ouvrir dans Google Maps</span>
                 <Icon name="heroicons:arrow-top-right-on-square-20-solid" />
               </a>
@@ -76,10 +76,8 @@
 <script setup>
 const config = useAppConfig()
 
-useHead({
+usePageMeta({
   title: 'Plan d\'accès et Contact',
-  meta: [
-    { name: 'description', content: `Contactez le cabinet dentaire Michelet à Auterive. Retrouvez notre adresse, nos horaires d'ouverture et le plan pour vous y rendre.` }
-  ]
+  description: `Contactez le cabinet dentaire Michelet à Auterive. Retrouvez notre adresse, nos horaires d'ouverture et le plan pour vous y rendre.`,
 })
 </script>

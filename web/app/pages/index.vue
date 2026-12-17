@@ -185,10 +185,8 @@
 <script setup>
 const baseURL = useRuntimeConfig().app.baseURL
 
-useHead({
+usePageMeta({
   title: 'Accueil',
-  meta: [
-    { name: 'description', content: 'Bienvenue au cabinet dentaire Michelet à Auterive. Prenez rendez-vous avec les docteurs DELIA, MERIEUX et REGIS pour des soins dentaires de qualité, implants, et orthodontie.' }
-  ]
+  description: 'Bienvenue au cabinet dentaire Michelet à Auterive. Prenez rendez-vous avec les docteurs DELIA, MERIEUX et REGIS pour des soins dentaires de qualité, implants, et orthodontie.',
 })
 </script>

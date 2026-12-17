@@ -140,10 +140,8 @@
 // Le plugin @tailwindcss/typography est nécessaire pour les classes "prose"
 // et @tailwindcss/aspect-ratio pour la vidéo responsive.
 
-useHead({
-    title: 'Implants Dentaires',
-    meta: [
-        { name: 'description', content: 'Tout savoir sur les implants dentaires proposés par le cabinet à Auterive : traitement, avantages, durabilité. La solution idéale pour remplacer vos dents.' }
-    ]
+usePageMeta({
+  title: 'Implants Dentaires',
+  description: 'Tout savoir sur les implants dentaires proposés par le cabinet à Auterive : traitement, avantages, durabilité. La solution idéale pour remplacer vos dents.',
 })
 </script>

@@ -32,9 +32,9 @@
                 </p>
                 <p>
                     Pour plus d'informations, consultez l'annuaire de l'Ordre National des Chirurgiens-Dentistes :
-                    <a href="http://www.annuaire.chirurgiens-dentistes.fr"
+                    <a href="https://www.ordre-chirurgiens-dentistes.fr/annuaire/"
                        target="_blank"
-                       rel="noopener noreferrer">www.annuaire.chirurgiens-dentistes.fr</a>
+                       rel="noopener noreferrer">www.ordre-chirurgiens-dentistes.fr/annuaire</a>
                 </p>
 
                 <hr>
@@ -70,10 +70,8 @@
 <script setup>
 const config = useAppConfig()
 
-useHead({
-    title: 'Mentions Légales',
-    meta: [
-        { name: 'description', content: 'Consultez les mentions légales du site du cabinet dentaire Michelet à Auterive.' }
-    ]
+usePageMeta({
+  title: 'Mentions Légales',
+  description: 'Consultez les mentions légales du site du cabinet dentaire Michelet à Auterive.',
 })
 </script>
