@@ -35,7 +35,7 @@ Website of a dental practice in Auterive, France
 | --- | --- |
 | Frontend | [Nuxt 4](https://nuxt.com), Vue 3, [Tailwind CSS 4](https://tailwindcss.com), `@nuxt/image`, `@nuxt/icon` |
 | Hosting | AWS S3 (private, Origin Access Control), CloudFront, ACM, Route 53 |
-| Infrastructure as code | Terraform, state in Terraform Cloud |
+| Infrastructure as code | Terraform, state in S3 |
 | CI/CD | GitHub Actions (OIDC to AWS), Dependabot |
 
 ## Architecture

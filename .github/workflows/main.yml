@@ -56,27 +56,40 @@ jobs:
       run:
         shell: bash
         working-directory: ./terraform
+    env:
+      TF_VAR_bucket_name: ${{ secrets.AWS_S3_BUCKET }}
+      TF_VAR_domain_name: dr-delia-christophe.chirurgiens-dentistes.fr
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+
+      # Roles are defined in the aws-iam repository. The plan role is read-only
+      # and only usable from pull requests, the deploy role only from main.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
-          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+          role-to-assume: ${{ github.event_name == 'pull_request' && secrets.AWS_PLAN_ROLE_ARN || secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-west-1
 
       - name: Terraform Init
-        run: terraform init
+        env:
+          STATE_BUCKET: ${{ secrets.S3_TERRAFORM_BUCKET }}
+          STATE_KEY: ${{ secrets.S3_TERRAFORM_STATE_KEY }}
+        run: terraform init -input=false -backend-config="bucket=$STATE_BUCKET" -backend-config="key=$STATE_KEY"
 
       - name: Terraform Format
         run: terraform fmt -check
 
       - name: Terraform Plan
-        run: terraform plan
+        # The plan role can't write the lock file
+        run: terraform plan -input=false ${{ github.event_name == 'pull_request' && '-lock=false' || '' }}
 
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: terraform apply -auto-approve
+        run: terraform apply -input=false -auto-approve
 
   build:
     needs: filter
@@ -172,7 +185,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
-          role-to-assume: ${{ secrets.AWS_IAM_ROLE }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: eu-west-1
           output-env-credentials: true
 

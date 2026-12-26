@@ -1,11 +1,9 @@
 terraform {
-  # HCP Terraform (Terraform Cloud). Replaces the legacy `backend "remote"`;
-  # same organization and workspace, so the state is unchanged.
-  cloud {
-    organization = "antoinedelia"
-    workspaces {
-      name = "dentiste-auterive"
-    }
+  # Bucket and key are passed with -backend-config, see the workflow
+  backend "s3" {
+    region       = "eu-west-1"
+    use_lockfile = true
+    encrypt      = true
   }
 }
 
